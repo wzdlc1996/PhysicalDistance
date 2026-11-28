@@ -7,11 +7,25 @@ tol = 1e-6
 
 # Sparse emd
 def emd(p1,p2,dmat):
+    # pyemd adds extra_mass_penalty = max(dmat) by default whenever the two
+    # histograms do not have the same total mass.  That used to happen silently
+    # (a long-time average with total mass != 1 gives values above max(dmat),
+    # up to 82 rad instead of 1.5 in Fig. 5b of the paper), so both histograms
+    # are normalised here and the penalty is switched off explicitly.
+    p1 = np.abs(np.asarray(p1, dtype=float))
+    p2 = np.abs(np.asarray(p2, dtype=float))
+    s1, s2 = p1.sum(), p2.sum()
+    if abs(s1 - 1.) > 1e-6 or abs(s2 - 1.) > 1e-6:
+        print("Warning: emd inputs are not normalised (total mass " + str(s1) + ", "
+              + str(s2) + "), renormalising.")
+    p1, p2 = p1 / s1, p2 / s2
     msk = (p1+p2) >tol
     usdp1 = p1[msk]
     usdp2 = p2[msk]
+    usdp1 = usdp1 / usdp1.sum()
+    usdp2 = usdp2 / usdp2.sum()
     usdd = np.transpose(dmat[msk])[msk]
-    return pyemd.emd(usdp1,usdp2,usdd)
+    return pyemd.emd(usdp1,usdp2,usdd, extra_mass_penalty=0.)
 
 class emdFunc(object):
     def __init__(self, dMat):

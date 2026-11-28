@@ -18,8 +18,8 @@ from matplotlib.colors import LogNorm
 #k = 3.0 # The kicking strength
 #m = 30 # The resolution for the quantum phase-space
 
-k = np.float(sys.argv[1])
-m = np.int(sys.argv[2])
+k = float(sys.argv[1])
+m = int(sys.argv[2])
 
 hbar = 2.*np.pi/ (m**2)
 per = 3
@@ -31,9 +31,9 @@ dp = 2.*np.pi/m
 def blc(l):
     bone = np.array(range(m**2))
     indMat = (bone + l * m**2) - np.transpose([bone])
-    sign = (np.complex(0,-1))**indMat
+    sign = (-1j)**indMat
     jvs = sp.jv(indMat, k/hbar)
-    phs = np.exp(np.complex(0,-1) * bone**2 * hbar/2.)
+    phs = np.exp(-1j * bone**2 * hbar/2.)
     return np.multiply(np.multiply(sign,jvs), phs)
 
 def phi2Ph(phi):
@@ -46,7 +46,7 @@ def phi2Ph(phi):
         
 def gaus(q,p):
     qax = np.arange(m**2)*2.*np.pi/(m**2)
-    psi = np.exp(-(qax - q)**2/(4.*(2.*np.pi/m)**2) + np.complex(0,1)*(qax-q)*p/hbar)
+    psi = np.exp(-(qax - q)**2/(4.*(2.*np.pi/m)**2) + 1j*(qax-q)*p/hbar)
     phi = np.fft.fft(psi)
     return phi / (np.sqrt(np.sum(np.abs(phi)**2)))
 
@@ -59,7 +59,17 @@ try:
     Ps = np.tile(np.arange(0,m)*dp,(m,1))
     xpGrid = np.array([[ax[i],ax[j]] for i in range(m) for j in range(m)])
     
-    hamil = np.sum([blc(j) for j in np.arange(-int(3.*k/np.pi),1 + int(3.*k/np.pi))], axis=0)
+    hamil = np.sum([blc(j) for j in np.arange(-max(1,int(3.*k/np.pi)),1 + max(1,int(3.*k/np.pi)))], axis=0)
+
+    # The Bessel expansion needs at least l = -1, 0, +1.  With the old bound
+    # int(3K/pi) this is 0 for K < pi/3, the l = -1 term is dropped, and the
+    # operator stops being unitary (K = 0.9 gives ||H^H - 1|| = 0.5).  That
+    # silently corrupts the long-time average used by the chaos measure: at
+    # K = 0.9 the averaged distribution has total mass 0.8 - 1.4 instead of 1
+    # and pyemd then adds its default extra_mass_penalty.  See README.
+    unit = np.max(np.abs(hamil.conj().T.dot(hamil) - np.eye(len(hamil))))
+    if unit > 1e-8:
+        print("Warning: Floquet operator is not unitary, ||H^H - 1|| = " + str(unit))
     
     eigs = np.linalg.eig(hamil)
     
@@ -94,6 +104,11 @@ def psi2ePh(inis, eigv):
     return np.dot(eigv.conj().T, inis.T)
 
 def chaoIndic(prob):
+    # The long-time average must be a probability distribution before it is fed
+    # to pyemd: an unnormalised one silently activates pyemd's extra mass
+    # penalty.  See README (known issue).
+    prob = np.maximum(np.real(prob), 0.)
+    prob = prob / prob.sum()
     return qkr.emd(prob, np.ones(m**2)/(m**2), disMat)
     
 def effDim(pair):
@@ -109,7 +124,7 @@ gausVecs = np.array([gaus(p[0], p[1]) for p in pairs])
 gausTimeAvg = qkr.longTimeAvg(gausVecs, eigVal, eigVec)
 
 coreNum = np.minimum(mp.cpu_count(), 6)
-totLoopLen = np.int(len(pairs) / coreNum)
+totLoopLen = int(len(pairs) / coreNum)
 res = []
 pool = mp.Pool(coreNum)
 for ind in progressbar.progressbar(range(0, len(pairs), coreNum)):

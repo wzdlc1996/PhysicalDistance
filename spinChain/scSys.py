@@ -148,11 +148,22 @@ def emd(p1,p2,dmat):
     Output:
         The Earth-Mover distance between p1, p2 with metric dmat
     """
+    # Same guard as kickedRotor/qkr.py: pyemd adds extra_mass_penalty = max(dmat)
+    # by default when the total masses differ, which hides a normalisation error.
+    p1 = np.abs(np.asarray(p1, dtype=float))
+    p2 = np.abs(np.asarray(p2, dtype=float))
+    s1, s2 = p1.sum(), p2.sum()
+    if abs(s1 - 1.) > 1e-6 or abs(s2 - 1.) > 1e-6:
+        print("Warning: emd inputs are not normalised (total mass " + str(s1) + ", "
+              + str(s2) + "), renormalising.")
+    p1, p2 = p1 / s1, p2 / s2
     msk = (p1+p2) >tol
     usdp1 = p1[msk]
     usdp2 = p2[msk]
+    usdp1 = usdp1 / usdp1.sum()
+    usdp2 = usdp2 / usdp2.sum()
     usdd = np.transpose(dmat[msk])[msk]
-    return pyemd.emd(usdp1,usdp2,usdd)
+    return pyemd.emd(usdp1,usdp2,usdd, extra_mass_penalty=0.)
 
 # Earth Mover Distance
 class emdFunc(object):

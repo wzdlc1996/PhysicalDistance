@@ -43,9 +43,9 @@ def crossEnt(pair):
     return np.sum(0.5*(pair[0]*np.log((pair[0]+1e-6)/(pair[1]+1e-6))) + 0.5*(pair[1]*np.log((pair[1]+1e-6)/(pair[0]+1e-6))))
 
 
-K = np.float(sys.argv[1])
-m = np.int(sys.argv[2])
-sampLen = np.int(sys.argv[3])
+K = float(sys.argv[1])
+m = int(sys.argv[2])
+sampLen = int(sys.argv[3])
 print("Begin project of K="+str(K)+"_m="+str(m))
 st = dt.datetime.now()
 foldPrefix = "./data/KickedRotor/"+"K="+str(K)+"_m="+str(m)

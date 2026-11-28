@@ -17,8 +17,8 @@ from matplotlib.colors import LogNorm
 #k = 3.0 # The kicking strength
 #m = 30 # The resolution for the quantum phase-space
 
-k = np.float(sys.argv[1])
-m = np.int(sys.argv[2])
+k = float(sys.argv[1])
+m = int(sys.argv[2])
 
 hbar = 2.*np.pi/ (m**2)
 per = 3
@@ -30,9 +30,9 @@ dp = 2.*np.pi/m
 def blc(l):
     bone = np.array(range(m**2))
     indMat = (bone + l * m**2) - np.transpose([bone])
-    sign = (np.complex(0,-1))**indMat
+    sign = (-1j)**indMat
     jvs = sp.jv(indMat, k/hbar)
-    phs = np.exp(np.complex(0,-1) * bone**2 * hbar/2.)
+    phs = np.exp(-1j * bone**2 * hbar/2.)
     return np.multiply(np.multiply(sign,jvs), phs)
 
 def phi2Ph(phi):
@@ -45,7 +45,7 @@ def phi2Ph(phi):
         
 def gaus(q,p):
     qax = np.arange(m**2)*2.*np.pi/(m**2)
-    psi = np.exp(-(qax - q)**2/(4.*(2.*np.pi/m)**2) + np.complex(0,1)*(qax-q)*p/hbar)
+    psi = np.exp(-(qax - q)**2/(4.*(2.*np.pi/m)**2) + 1j*(qax-q)*p/hbar)
     phi = np.fft.fft(psi)
     return phi / (np.sqrt(np.sum(np.abs(phi)**2)))
 
@@ -58,7 +58,12 @@ try:
     Ps = np.tile(np.arange(0,m)*dp,(m,1))
     xpGrid = np.array([[ax[i],ax[j]] for i in range(m) for j in range(m)])
     
-    hamil = np.sum([blc(j) for j in np.arange(-int(3.*k/np.pi),1 + int(3.*k/np.pi))], axis=0)
+    hamil = np.sum([blc(j) for j in np.arange(-max(1,int(3.*k/np.pi)),1 + max(1,int(3.*k/np.pi)))], axis=0)
+
+    # At least l = -1, 0, +1 are needed (see README, known issue).
+    unit = np.max(np.abs(hamil.conj().T.dot(hamil) - np.eye(len(hamil))))
+    if unit > 1e-8:
+        print("Warning: Floquet operator is not unitary, ||H^H - 1|| = " + str(unit))
     
     eigs = np.linalg.eig(hamil)
     
