@@ -1,0 +1,214 @@
+{
+ "ground_truth": {
+  "fixed_vs_projector": 4.996203632095013e-16,
+  "buggy_vs_projector": 0.3009881027861839
+ },
+ "B engine/tol=0": {
+  "fixed": {
+   "tag": "B/fixed/tol=0",
+   "mass_min": 0.9999999999999987,
+   "mass_max": 1.0000000000000022,
+   "neg_frac": 0.0,
+   "neg_min": 4.303063814609903e-30,
+   "imag_max": 5.144069551369568e-19,
+   "value_min": 4.303063814609903e-30,
+   "value_max": 0.033134301897828615,
+   "n_multi": 0,
+   "max_intra_group_chord": 0.0
+  },
+  "buggy": {
+   "tag": "B/buggy/tol=0",
+   "mass_min": 0.9999999999999956,
+   "mass_max": 1.0000000000000038,
+   "neg_frac": 0.0,
+   "neg_min": 4.3030638146099e-30,
+   "imag_max": 5.485869039383725e-19,
+   "value_min": 4.3030638146099e-30,
+   "value_max": 0.033134301897828615,
+   "n_multi": 0,
+   "max_intra_group_chord": 0.0
+  }
+ },
+ "B engine/tol=1e-13": {
+  "fixed": {
+   "tag": "B/fixed/tol=1e-13",
+   "mass_min": 0.9999999999999987,
+   "mass_max": 1.0000000000000022,
+   "neg_frac": 0.0,
+   "neg_min": 4.3087570246453076e-30,
+   "imag_max": 1.0827725791458702e-18,
+   "value_min": 4.3087570246453076e-30,
+   "value_max": 0.04344854074784005,
+   "n_multi": 114,
+   "max_intra_group_chord": 8.99797971866805e-14
+  },
+  "buggy": {
+   "tag": "B/buggy/tol=1e-13",
+   "mass_min": 0.9927841093736564,
+   "mass_max": 1.006503460486252,
+   "neg_frac": 0.0,
+   "neg_min": 4.305445327047993e-30,
+   "imag_max": 0.0004120594510630762,
+   "value_min": 4.305445327047993e-30,
+   "value_max": 0.033134301897828615,
+   "n_multi": 114,
+   "max_intra_group_chord": 8.99797971866805e-14
+  }
+ },
+ "B engine/tol=1e-09": {
+  "fixed": {
+   "tag": "B/fixed/tol=1e-09",
+   "mass_min": 0.9999999999999987,
+   "mass_max": 1.0000000000000022,
+   "neg_frac": 0.0,
+   "neg_min": 4.2983013369359274e-30,
+   "imag_max": 1.1498197154314405e-18,
+   "value_min": 4.2983013369359274e-30,
+   "value_max": 0.04694922530006184,
+   "n_multi": 155,
+   "max_intra_group_chord": 3.815882750948136e-10
+  },
+  "buggy": {
+   "tag": "B/buggy/tol=1e-09",
+   "mass_min": 0.9923426080238846,
+   "mass_max": 1.00767523162819,
+   "neg_frac": 0.0,
+   "neg_min": 4.269034214938253e-30,
+   "imag_max": 0.0033003693967550906,
+   "value_min": 4.269034214938253e-30,
+   "value_max": 0.033134301897828615,
+   "n_multi": 155,
+   "max_intra_group_chord": 3.815882750948136e-10
+  }
+ },
+ "B engine/tol=1e-06": {
+  "fixed": {
+   "tag": "B/fixed/tol=1e-06",
+   "mass_min": 0.9999999999999987,
+   "mass_max": 1.0000000000000022,
+   "neg_frac": 0.0,
+   "neg_min": 4.3062364409404376e-30,
+   "imag_max": 1.2986610941812914e-18,
+   "value_min": 4.3062364409404376e-30,
+   "value_max": 0.05434837340172621,
+   "n_multi": 186,
+   "max_intra_group_chord": 8.34267472353944e-07
+  },
+  "buggy": {
+   "tag": "B/buggy/tol=1e-06",
+   "mass_min": 0.9921858404057605,
+   "mass_max": 1.0080792943821923,
+   "neg_frac": 0.0,
+   "neg_min": 4.2661887426235494e-30,
+   "imag_max": 0.0066871616030007314,
+   "value_min": 4.2661887426235494e-30,
+   "value_max": 0.033134301897828615,
+   "n_multi": 186,
+   "max_intra_group_chord": 8.34267472353944e-07
+  }
+ },
+ "B engine/tol=1e-05": {
+  "fixed": {
+   "tag": "B/fixed/tol=1e-05",
+   "mass_min": 0.9999999999999987,
+   "mass_max": 1.0000000000000022,
+   "neg_frac": 0.0,
+   "neg_min": 4.282295812343962e-30,
+   "imag_max": 1.2986609295032334e-18,
+   "value_min": 4.282295812343962e-30,
+   "value_max": 0.05434837377127671,
+   "n_multi": 195,
+   "max_intra_group_chord": 9.814342241151717e-06
+  },
+  "buggy": {
+   "tag": "B/buggy/tol=1e-05",
+   "mass_min": 0.9909749267141614,
+   "mass_max": 1.0082833789608239,
+   "neg_frac": 0.0,
+   "neg_min": 4.25770782273033e-30,
+   "imag_max": 0.006688443223700508,
+   "value_min": 4.25770782273033e-30,
+   "value_max": 0.033134301897828615,
+   "n_multi": 195,
+   "max_intra_group_chord": 9.814342241151717e-06
+  }
+ },
+ "B engine/tol=0.0001": {
+  "fixed": {
+   "tag": "B/fixed/tol=0.0001",
+   "mass_min": 0.9999999999999987,
+   "mass_max": 1.0000000000000022,
+   "neg_frac": 0.0,
+   "neg_min": 2.7997759192993157e-30,
+   "imag_max": 1.2986608983753238e-18,
+   "value_min": 2.7997759192993157e-30,
+   "value_max": 0.054348375560560616,
+   "n_multi": 205,
+   "max_intra_group_chord": 9.848187875319024e-05
+  },
+  "buggy": {
+   "tag": "B/buggy/tol=0.0001",
+   "mass_min": 0.9592902308492326,
+   "mass_max": 1.040534243377411,
+   "neg_frac": 0.10258765432098765,
+   "neg_min": -0.0002623959833305754,
+   "imag_max": 0.006688378839583609,
+   "value_min": -0.0002623959833305754,
+   "value_max": 0.03313430189679142,
+   "n_multi": 205,
+   "max_intra_group_chord": 9.848187875319024e-05
+  }
+ },
+ "A np.linalg.eig/tol=1e-09": {
+  "fixed": {
+   "tag": "A/fixed/tol=1e-09",
+   "mass_min": 0.983428428845287,
+   "mass_max": 1.3004825087676553,
+   "neg_frac": 0.0,
+   "neg_min": 2.482239929284318e-31,
+   "imag_max": 1.5048710502206818e-18,
+   "value_min": 2.482239929284318e-31,
+   "value_max": 0.048635954453573854,
+   "n_multi": 155,
+   "max_intra_group_chord": 3.8159170248435073e-10
+  },
+  "buggy": {
+   "tag": "A/buggy/tol=1e-09",
+   "mass_min": 0.458200428700093,
+   "mass_max": 1.5422117725521733,
+   "neg_frac": 0.004230864197530864,
+   "neg_min": -0.00022632138198323847,
+   "imag_max": 0.0053757970718403105,
+   "value_min": -0.00022632138198323847,
+   "value_max": 0.04672444887794163,
+   "n_multi": 155,
+   "max_intra_group_chord": 3.8159170248435073e-10
+  }
+ },
+ "A np.linalg.eig/tol=1e-06": {
+  "fixed": {
+   "tag": "A/fixed/tol=1e-06",
+   "mass_min": 0.9834283814978573,
+   "mass_max": 1.3004825088964385,
+   "neg_frac": 0.0,
+   "neg_min": 2.4872222499575386e-31,
+   "imag_max": 1.5113592440166926e-18,
+   "value_min": 2.4872222499575386e-31,
+   "value_max": 0.054375655313103524,
+   "n_multi": 186,
+   "max_intra_group_chord": 8.342674743403778e-07
+  },
+  "buggy": {
+   "tag": "A/buggy/tol=1e-06",
+   "mass_min": 0.22688213111573705,
+   "mass_max": 1.7739150857733548,
+   "neg_frac": 0.004234567901234568,
+   "neg_min": -0.0002263212124676878,
+   "imag_max": 0.0053757970718403105,
+   "value_min": -0.0002263212124676878,
+   "value_max": 0.054128692257756225,
+   "n_multi": 186,
+   "max_intra_group_chord": 8.342674743403778e-07
+  }
+ }
+}

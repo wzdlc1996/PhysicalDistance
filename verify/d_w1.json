@@ -1,0 +1,62 @@
+{
+ "D1 engine tol=1e-9 fixed (erratum)": {
+  "tag": "D1 engine tol=1e-9 fixed (erratum)",
+  "min": 0.4331163723206615,
+  "median": 1.0581034084048182,
+  "mean": 0.9631473667805557,
+  "max": 1.4733931265326476,
+  "n": 900,
+  "mass_min": 0.9999999999999987,
+  "mass_max": 1.0000000000000022
+ },
+ "D2 engine tol=1e-6 fixed": {
+  "tag": "D2 engine tol=1e-6 fixed",
+  "min": 0.5248911078736013,
+  "median": 1.1543756286822113,
+  "mean": 1.0045805311450875,
+  "max": 1.4733931265326479,
+  "n": 900,
+  "mass_min": 0.9999999999999987,
+  "mass_max": 1.0000000000000022
+ },
+ "D3 engine tol=0 fixed (exact average)": {
+  "tag": "D3 engine tol=0 fixed (exact average)",
+  "min": 0.37059917276121207,
+  "median": 0.7071305910901757,
+  "mean": 0.7804673057186925,
+  "max": 1.4733931265326479,
+  "n": 900,
+  "mass_min": 0.9999999999999987,
+  "mass_max": 1.0000000000000022
+ },
+ "D4 engine tol=1e-6 committed einsum": {
+  "tag": "D4 engine tol=1e-6 committed einsum",
+  "min": 0.37059883568474167,
+  "median": 0.7073320179442979,
+  "mean": 0.7804657596737578,
+  "max": 1.4733931265326479,
+  "n": 900,
+  "mass_min": 0.9921858404057605,
+  "mass_max": 1.0080792943821923
+ },
+ "D5 np.linalg.eig tol=1e-6 fixed": {
+  "tag": "D5 np.linalg.eig tol=1e-6 fixed",
+  "min": 0.5248378659281224,
+  "median": 0.9911063103606899,
+  "mean": 0.957774937886536,
+  "max": 1.4733931264787765,
+  "n": 900,
+  "mass_min": 0.9834283814978573,
+  "mass_max": 1.3004825088964385
+ },
+ "D6 np.linalg.eig tol=1e-6 committed": {
+  "tag": "D6 np.linalg.eig tol=1e-6 committed",
+  "min": 0.37367466214796113,
+  "median": 0.7570339350024319,
+  "mean": 0.813571547170709,
+  "max": 1.473393126065272,
+  "n": 900,
+  "mass_min": 0.22688213111573705,
+  "mass_max": 1.7739150857733548
+ }
+}

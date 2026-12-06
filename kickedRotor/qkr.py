@@ -65,23 +65,81 @@ def sparsBesJ(n, x):
     else:
         return sp.jv(n,x)
     
-def longTimeAvg(inis, eigs, eigv):
+def degenerateGroups(eigs, tolerance):
+    """Connected components of |eigs[i] conj(eigs[j]) - 1| <= tolerance: the levels that the long-time
+average cannot tell apart, so that they have to be averaged as one subspace (see longTimeAvg).  A group
+is larger than a pair only where the threshold is loose enough to chain levels together."""
+    dim = len(eigs)
+    parent = np.arange(dim)
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    if tolerance > 0:
+        for i in range(dim):
+            d = np.abs(eigs[i] * np.conj(eigs[i + 1:]) - 1)
+            for off in np.nonzero(d <= tolerance)[0]:
+                a, b = find(i), find(i + 1 + int(off))
+                if a != b:
+                    parent[b] = a
+    groups = {}
+    for i in range(dim):
+        groups.setdefault(find(i), []).append(i)
+    return [np.array(g, dtype=int) for g in groups.values()]
+
+
+def orthonormalGroups(eigv, groups):
+    """Orthonormal basis of each degenerate group's span.  np.linalg.eig returns eigenvectors that are
+only orthonormal to ~1e-14 for simple levels and far worse (0.9 at N = 900) inside a degenerate
+subspace, where the individual vectors are arbitrary.  Averaging over the subspace needs an orthonormal
+basis of it, and the QR decomposition gives one without changing the subspace."""
+    V = np.array(eigv, dtype=complex, copy=True)
+    for g in groups:
+        if len(g) > 1:
+            V[:, g] = np.linalg.qr(V[:, g])[0]
+    return V
+
+
+def longTimeAvg(inis, eigs, eigv, tolerance=None):
     """
     Return the long time average distribution with given initial states, eigen
     -values, and eigenvectors.
+
+    The average is  sum_g <i|P_g|psi><psi|P_g|i>,  with P_g the projector on one group of degenerate
+    levels and the sum over i in the chosen basis.  Written as an einsum over the (N x N) matrices this
+    is "ik,kj,ji,ka,aj->ai" with deltMat the indicator of a group: the two eigenvectors of a group have
+    to be summed COHERENTLY, i.e. V_ik conj(V_ij), and not as |V_ij|^2.  The old string
+    "ij,kj,ji,ka,aj->ai" used |V_ij|^2, which is not a projector average: it drops the cross terms, its
+    result depends on the basis that the eigensolver happened to choose inside the group, and it is not
+    a probability distribution (total mass 0.2-1.8 per packet at K = 0.9, m = 30, with negative entries).
+
+    tolerance: degeneracy threshold.  Default: the module-level `tol` (1e-6).  The result depends on it,
+    because levels closer than the threshold are merged into one subspace; with a threshold of 0 each
+    level is averaged separately and the answer is the infinite-time average with every Floquet state
+    kept apart.
     """
+    tolerance = tol if tolerance is None else tolerance
     dim = len(eigs) # Dimension of the Hilbert space
     deltMat = np.zeros((dim, dim))
-    for i in range(dim):
-        deltMat[i,i] = 1
-        for j in range(i+1, dim):
-            if np.abs(eigs[i] * np.conj(eigs[j]) - 1) <= tol:
-                deltMat[i,j] = 1
-                deltMat[j,i] = 1
+    groups = degenerateGroups(eigs, tolerance)
+    for g in groups:
+        deltMat[np.ix_(g, g)] = 1
+    eigv = orthonormalGroups(eigv, groups)
+    eta = np.max(np.abs(eigv.conj().T.dot(eigv) - np.eye(dim)))
+    if eta > 1e-8:
+        print("Warning: eigenvectors are not orthonormal (||V^H V - 1|| = " + str(eta) + "), the average "
+              "of a degenerate group is not well defined. Check the eigensolver.")
     psiE = np.conj(eigv.T).dot(inis.T)
-    res = np.einsum("ij,kj,ji,ka,aj->ai",eigv,deltMat,eigv.conj().T,psiE,psiE.conj().T, optimize=True)
+    res = np.einsum("ik,kj,ji,ka,aj->ai",eigv,deltMat,eigv.conj().T,psiE,psiE.conj().T, optimize=True)
     z = np.max(np.abs(np.imag(res)))
-    if z > tol:
+    if z > 1e-12:
         print("Warning: Result distribution has non-neglectable imaginary part, maximum: "+str(z)+ " , check code again!")
+    mass = np.real(res).sum(axis=1)
+    if np.max(np.abs(mass - 1.)) > 1e-8:
+        print("Warning: total mass per state runs " + str(mass.min()) + " to " + str(mass.max())
+              + ", it should be 1.")
     return np.real(res)
     

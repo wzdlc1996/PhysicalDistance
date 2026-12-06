@@ -291,22 +291,63 @@ def stateEvo(inis, eigs, tlis):
         res.append(np.dot(evo, inis))
     return res
 
-def longTimeAvg(inis, eigs, eigv):
+def degenerateGroups(eigs, tolerance):
+    """Connected components of |eigs[i] - eigs[j]| <= tolerance, i.e. the energies the long-time average
+cannot tell apart.  (The kicked rotor in qkr.py uses the same construction on the Floquet phases.)"""
+    dim = len(eigs)
+    parent = np.arange(dim)
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    if tolerance > 0:
+        for i in range(dim):
+            for off in np.nonzero(np.abs(eigs[i + 1:] - eigs[i]) <= tolerance)[0]:
+                a, b = find(i), find(i + 1 + int(off))
+                if a != b:
+                    parent[b] = a
+    groups = {}
+    for i in range(dim):
+        groups.setdefault(find(i), []).append(i)
+    return [np.array(g, dtype=int) for g in groups.values()]
+
+
+def longTimeAvg(inis, eigs, eigv, tolerance=None):
     """
     Return the long time average distribution with given initial states, eigen
     -values, and eigenvectors.
+
+    The average is sum_g <i|P_g|psi><psi|P_g|i> over the groups of degenerate energies, i.e. the
+    einsum "ik,kj,ji,ka,aj->ai" with deltMat marking a group: the eigenvectors of a degenerate group
+    have to be summed coherently (V_ik conj(V_ij)) and not as |V_ij|^2, which is not a projector
+    average and gives a result that depends on the basis the eigensolver happened to return.
+
+    tolerance: degeneracy threshold, default the module-level `tol`.
     """
+    tolerance = tol if tolerance is None else tolerance
     dim = len(eigs) # Dimension of the Hilbert space
     deltMat = np.zeros((dim, dim))
-    for i in range(dim):
-        deltMat[i,i] = 1
-        for j in range(i+1, dim):
-            if np.abs(eigs[i]-eigs[j]) <= tol:
-                deltMat[i,j] = 1
-                deltMat[j,i] = 1
-    psiE = np.conj(eigv.T).dot(inis.T)
-    res = np.einsum("ij,kj,ji,ka,aj->ai",eigv,deltMat,eigv.conj().T,psiE,psiE.conj().T, optimize=True)
+    groups = degenerateGroups(eigs, tolerance)
+    for g in groups:
+        deltMat[np.ix_(g, g)] = 1
+    V = np.array(eigv, dtype=complex, copy=True)
+    for g in groups:
+        if len(g) > 1:
+            V[:, g] = np.linalg.qr(V[:, g])[0]   # orthonormal basis of the same subspace
+    eta = np.max(np.abs(V.conj().T.dot(V) - np.eye(dim)))
+    if eta > 1e-8:
+        print("Warning: eigenvectors are not orthonormal (||V^H V - 1|| = " + str(eta) + "), the average "
+              "of a degenerate group is not well defined. Check the eigensolver.")
+    psiE = np.conj(V.T).dot(inis.T)
+    res = np.einsum("ik,kj,ji,ka,aj->ai",V,deltMat,V.conj().T,psiE,psiE.conj().T, optimize=True)
     z = np.max(np.abs(np.imag(res)))
-    if z > tol:
+    if z > 1e-12:
         print("Warning: Result distribution has non-neglectable imaginary part, maximum: "+str(z)+ " , check code again!")
+    mass = np.real(res).sum(axis=1)
+    if np.max(np.abs(mass - 1.)) > 1e-8:
+        print("Warning: total mass per state runs " + str(mass.min()) + " to " + str(mass.max())
+              + ", it should be 1.")
     return np.real(res)

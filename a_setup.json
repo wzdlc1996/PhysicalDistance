@@ -1,0 +1,62 @@
+{
+ "committed (l = 0)": {
+  "unitarity": 0.49849786655460904,
+  "off_circle": 435,
+  "min_abs_eig": 4.29599333499859e-06
+ },
+ "corrected (l = -1..1)": {
+  "unitarity": 3.761878426192337e-15,
+  "off_circle": 0,
+  "min_abs_eig": 0.9999999999999809
+ },
+ "defect_engine": 3.6637359891821624e-15,
+ "defect_lapack": 0.9210846313160806,
+ "tol=1e-13": {
+  "n_pairs": 114,
+  "n_below_1e13": 114,
+  "n_below_1e9": 114,
+  "n_groups_over_1": 114,
+  "not_opposite": 0,
+  "max_chord": 8.99797971866805e-14
+ },
+ "tol=1e-11": {
+  "n_pairs": 139,
+  "n_below_1e13": 114,
+  "n_below_1e9": 139,
+  "n_groups_over_1": 139,
+  "not_opposite": 0,
+  "max_chord": 7.977953981476928e-12
+ },
+ "tol=1e-09": {
+  "n_pairs": 155,
+  "n_below_1e13": 114,
+  "n_below_1e9": 155,
+  "n_groups_over_1": 155,
+  "not_opposite": 0,
+  "max_chord": 3.815882413650715e-10
+ },
+ "tol=1e-06": {
+  "n_pairs": 186,
+  "n_below_1e13": 114,
+  "n_below_1e9": 155,
+  "n_groups_over_1": 186,
+  "not_opposite": 0,
+  "max_chord": 8.342674723134735e-07
+ },
+ "tol=1e-05": {
+  "n_pairs": 195,
+  "n_below_1e13": 114,
+  "n_below_1e9": 155,
+  "n_groups_over_1": 195,
+  "not_opposite": 0,
+  "max_chord": 9.814342241151717e-06
+ },
+ "tol=0.0001": {
+  "n_pairs": 220,
+  "n_below_1e13": 114,
+  "n_below_1e9": 155,
+  "n_groups_over_1": 205,
+  "not_opposite": 7,
+  "max_chord": 9.848187875314551e-05
+ }
+}
