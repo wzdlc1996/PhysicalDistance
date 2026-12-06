@@ -8,3 +8,6 @@ backup
 Thumbs.db
 __pycache__/
 *.pyc
+
+# verify/ caches
+verify/w1_m*.npy

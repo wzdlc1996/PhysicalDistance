@@ -57,6 +57,8 @@ def w1_grid(m, K, basis="momentum", tol=1e-9, backend="auto", workers=None, dens
     """W1 of every packet to the uniform distribution, cached as w1_m{m}_K{K}_{basis}_tol{tol}.npy."""
     N = m * m
     name = f"w1_m{m}_K{K}_{basis}_tol{tol:g}.npy" if save is None else save
+    if not os.path.isabs(name):
+        name = os.path.join(HERE, name)
     if os.path.exists(name):
         return np.load(name)
     t0 = time.perf_counter()
@@ -96,7 +98,7 @@ def main(argv=None):
                                         "max": float(vals.max()), "mean": float(vals.mean())}
     if out:
         json.dump(out, open(os.path.join(HERE, "krdens_summary.json"), "w"), indent=1)
-        print("\nwrote krdens_summary.json")
+        print("\nwrote verify/krdens_summary.json")
     return out
 
 
