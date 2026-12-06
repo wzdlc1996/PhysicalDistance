@@ -11,7 +11,8 @@ import argparse, json, os, sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import lib
 import qkr_engine as Q
 import transport as T
@@ -29,7 +30,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--backend", default="auto", choices=("auto", "ot", "highs"))
     ap.add_argument("--workers", type=int, default=None)
-    ap.add_argument("--path", default="w1")
+    ap.add_argument("--path", default=os.path.join(HERE, "w1"))
     a = ap.parse_args(argv)
 
     lam, Zmom, pk = densities()
@@ -59,7 +60,7 @@ def main(argv=None):
         v, s = T.w1_tagged(dens, tag, m, backend=a.backend, workers=a.workers, path=a.path)
         s["mass_min"], s["mass_max"] = float(tot.min()), float(tot.max())
         out[tag] = s
-        json.dump(out, open("d_w1.json", "w"), indent=1)
+        json.dump(out, open(os.path.join(HERE, "d_w1.json"), "w"), indent=1)
     print("\nwrote d_w1.json")
     return out
 

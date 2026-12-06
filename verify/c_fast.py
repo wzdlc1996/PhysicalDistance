@@ -11,7 +11,8 @@ import json, os, sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import lib
 import qkr_engine as Q
 
@@ -93,5 +94,5 @@ for basis, (lam, V) in (("B engine", (lam, Zmom)), ("A np.linalg.eig", (lamA, VA
                  100 * d["buggy"]["neg_frac"], d["buggy"]["imag_max"]), flush=True)
         out["%s/tol=%g" % (basis, tol)] = d
 
-json.dump(out, open("c_fast.json", "w"), indent=1)
+json.dump(out, open(os.path.join(HERE, "c_fast.json"), "w"), indent=1)
 print("\nwrote c_fast.json")

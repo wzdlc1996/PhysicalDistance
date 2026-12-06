@@ -156,11 +156,13 @@ def w1_fast(p, m, eps_max=0.25, n_eps=4, richardson=True, **kw):
     return float(w1), v, eps
 
 
-def w1_tagged(dens, tag, m, backend="auto", workers=None, path="w1"):
+def w1_tagged(dens, tag, m, backend="auto", workers=None, path=None):
     """W1 of every row, cached as <path>/<tag>.npy so the scripts can be re-run without re-solving the
-    LPs.  Returns (values, stats dict)."""
-    import json
+    LPs.  `path` defaults to a `w1/` directory next to this file, so the cache does not depend on the
+    working directory.  Returns (values, stats dict)."""
     import os
+    if path is None:
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "w1")
     os.makedirs(path, exist_ok=True)
     f = os.path.join(path, tag.replace(" ", "_").replace(",", "") + ".npy")
     if os.path.exists(f):

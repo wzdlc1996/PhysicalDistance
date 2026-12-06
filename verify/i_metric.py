@@ -15,7 +15,8 @@ import argparse, json, os, sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import lib
 import qkr_engine as Q
 import transport as T
@@ -84,7 +85,7 @@ def main(argv=None):
         r = np.corrcoef(np.argsort(np.argsort(ref)), np.argsort(np.argsort(s.pop("v"))))[0, 1]
         s["rank_corr_with_M1"] = float(r)
         print("  %-34s rank correlation with M1: %.3f" % (tag, r))
-    json.dump(out, open("i_metric.json", "w"), indent=1)
+    json.dump(out, open(os.path.join(HERE, "i_metric.json"), "w"), indent=1)
     print("wrote i_metric.json")
     return out
 

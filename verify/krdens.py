@@ -17,7 +17,8 @@ import argparse, json, math, os, sys, time
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import qkr_engine as Q
 import transport as T
 
@@ -94,7 +95,7 @@ def main(argv=None):
             out[f"{basis}_m{m}_K{K}"] = {"min": float(vals.min()), "median": float(np.median(vals)),
                                         "max": float(vals.max()), "mean": float(vals.mean())}
     if out:
-        json.dump(out, open("krdens_summary.json", "w"), indent=1)
+        json.dump(out, open(os.path.join(HERE, "krdens_summary.json"), "w"), indent=1)
         print("\nwrote krdens_summary.json")
     return out
 

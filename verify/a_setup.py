@@ -14,7 +14,8 @@ import json, os, sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import lib
 import qkr_engine as Q
 
@@ -82,5 +83,5 @@ print("the projector, so the old result was decided by that rounding. The tolera
 print("stopping point either (114 pairs at 1e-13, 155 at 1e-9, 186 at 1e-6, 220 at 1e-4), which is why the averaging")
 print("convention has to be quoted with the number (see verify/g_gap.py).")
 
-json.dump(out, open("a_setup.json", "w"), indent=1)
+json.dump(out, open(os.path.join(HERE, "a_setup.json"), "w"), indent=1)
 print("\nwrote a_setup.json")

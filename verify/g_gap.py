@@ -11,7 +11,8 @@ import argparse, json, os, sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import lib
 import qkr_engine as Q
 import transport as T
@@ -23,7 +24,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--backend", default="auto", choices=("auto", "ot", "highs"))
     ap.add_argument("--workers", type=int, default=None)
-    ap.add_argument("--path", default="w1")
+    ap.add_argument("--path", default=os.path.join(HERE, "w1"))
     ap.add_argument("--tols", default="0,1e-13,1e-11,1e-9,1e-8,1e-6,1e-5,1e-4")
     a = ap.parse_args(argv)
 
@@ -44,7 +45,7 @@ def main(argv=None):
         print("  tol=%-7g groups>1 %3d  largest %d  chord %.1e  mass [%.6f, %.6f]"
               % (tol, len(multi), s["largest_group"], chord, tot.min(), tot.max()), flush=True)
         out["tol=%g" % tol] = s
-        json.dump(out, open("g_gap.json", "w"), indent=1)
+        json.dump(out, open(os.path.join(HERE, "g_gap.json"), "w"), indent=1)
     print("\nwrote g_gap.json")
     return out
 

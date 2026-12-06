@@ -9,7 +9,8 @@ import argparse, json, os, sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 import lib
 import qkr_engine as Q
 import transport as T
@@ -21,7 +22,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--backend", default="auto", choices=("auto", "ot", "highs"))
     ap.add_argument("--workers", type=int, default=None)
-    ap.add_argument("--path", default="w1")
+    ap.add_argument("--path", default=os.path.join(HERE, "w1"))
     a = ap.parse_args(argv)
 
     lam, Z, Zmom, res, sector, method = Q.floquet_eigs(m, K, paper=True)
@@ -38,7 +39,7 @@ def main(argv=None):
         v, s = T.w1_tagged(np.maximum(np.real(r), 0.0), tag, m, backend=a.backend, workers=a.workers, path=a.path)
         s.update(d)
         out[tag] = s
-        json.dump(out, open("j_k15.json", "w"), indent=1)
+        json.dump(out, open(os.path.join(HERE, "j_k15.json"), "w"), indent=1)
         print("  %-38s [%.4f, %.4f] median %.4f" % (tag, v.min(), v.max(), np.median(v)), flush=True)
     print("\nwrote j_k15.json")
     return out
