@@ -80,8 +80,8 @@ for tol in (1e-13, 1e-11, 1e-9, 1e-6, 1e-5, 1e-4):
 print("\nThe 114 pairs below 1e-13 cannot be told apart in double precision: only rounding decides which")
 print("linear combinations np.linalg.eig returns for them, and the old einsum summed |V_ij|^2 instead of")
 print("the projector, so the old result was decided by that rounding. The tolerance has no natural")
-print("stopping point either (114 pairs at 1e-13, 155 at 1e-9, 186 at 1e-6, 220 at 1e-4), which is why the averaging")
-print("convention has to be quoted with the number (see verify/g_gap.py).")
+print("stopping point either (114 pairs at 1e-13, 155 at 1e-9, 186 at 1e-6, 205 at 1e-4), which is")
+print("why the averaging convention has to be quoted with the number (see verify/g_gap.py).")
 
 json.dump(out, open(os.path.join(HERE, "a_setup.json"), "w"), indent=1)
 print("\nwrote a_setup.json")
