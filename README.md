@@ -74,7 +74,7 @@ needed: the corrected string on LAPACK's non-orthonormal vectors alone gives a m
 
 Second, the result depends on which levels are merged, and there is no natural threshold: at `m = 30`,
 `K = 0.9` the degeneracy `|lam_i conj(lam_j) - 1| <= tol` groups 114 pairs at `tol = 1e-13`, 155 at
-`1e-9`, 186 at `1e-6` and 205 at `1e-4`. Up to `1e-6` every one of those pairs is a doublet of
+`1e-9`, 186 at `1e-6` and 220 pairs in 205 groups at `1e-4`. Up to `1e-6` every one of those pairs is a doublet of
 opposite parity under `n -> -n`, and 114 of them are equal to `1e-13`; a larger threshold starts
 merging different doublets as well. The W1 statistics move accordingly:
 
